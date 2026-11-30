@@ -9,7 +9,7 @@ import { useForm } from "react-hook-form";
 import { RegisterInput } from "./RegisterInput";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { registrationSchema } from "../../../../schema/register.schema";
-import { defaults } from "@/components/constant";
+import { defaults, fields } from "@/components/constant";
 import { saveDraft, loadDraft } from "@/lib/local-storage";
 import { MoveLeft, MoveRight } from "lucide-react";
 
@@ -24,8 +24,10 @@ export const RegisterForm = () => {
   const [step, setStep] = useState<FormStep | 3>(0);
 
   const submit = (values: RegistrationValues) => {
-    console.log(values);
-
+   const uploadedImage = values.profileImage;
+    const imagePathname = await uploadImage(uploadedImage)
+    console.log({imagePathname})
+  
     setStep(3);
   };
 

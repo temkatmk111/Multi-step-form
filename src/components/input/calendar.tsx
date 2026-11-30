@@ -34,15 +34,17 @@ export const CCalendar = ({
       <FieldLabel className='text-[13px] text-[#FAF5FF] font-bold' htmlFor={field.name}>Date of birth</FieldLabel>
       <Popover >
         <PopoverTrigger >
-          <Button
+             <div
             id={name}
-            type="button"
-            variant="outline"
-            className="rounded-[9px] border-[#d8c1f459] bg-[#110c1861]! focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#bd8aff] h-11 w-full justify-start gap-3 px-3.5 font-normal shadow-none"
+            className=" flex bg-[#34253F] rounded-[9px] border border-[#CAD5E2] h-11 w-full justify-start items-center gap-3 px-3.5 font-normal shadow-none  "
           >
             <CalendarIcon className="size-4 shrink-0 text-[#c3b7d4]" />
-            {value ? format(parseISO(value), "MMMM d, yyyy") : <span className="text-[#c3b7d4]">Choose your birthday</span>}
-          </Button>
+            {value ? (
+              format(parseISO(value), "MMMM d, yyyy")
+            ) : (
+              <span className="text-[#c3b7d4]">Choose your birthday</span>
+            )}
+          </div>
         </PopoverTrigger>
         <PopoverContent className="w-full bg-black flex ">
            <Calendar

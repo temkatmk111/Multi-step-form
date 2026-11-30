@@ -7,7 +7,7 @@ import { Password } from "@/components/input/password";
 
 export const SecondForm = ({form}:StepComponentProps) => {
   return (
-    <div className="mt-30 gap-2.5">
+    <div className="mt-17 gap-3">
       <Password control={form.control} name="password"/>
       <Password control={form.control} name="confirmPassword"/>
     </div>
