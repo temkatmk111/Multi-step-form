@@ -1,9 +1,9 @@
 import { json } from "zod";
 import { draft } from "../../schema/draft.schema";
-const STORAG_KEY = "draft";
+const STORAGE_KEY = "draft";
 
 export const loadDraft = () => {
-  const values = localStorage.getItem(STORAG_KEY);
+  const values = localStorage.getItem(STORAGE_KEY);
   if (!values) return null;
   
   const parse = draft.parse(JSON.parse(values));
@@ -11,7 +11,9 @@ export const loadDraft = () => {
 };
 
 export const saveDraft = (step: number, values: RegistrationFieldProps) => {
-  localStorage.setItem(STORAG_KEY, JSON.stringify({ step, values }));
+  localStorage.setItem(STORAGE_KEY, JSON.stringify({ step, values }));
 };
 
-export const deleteDraft = () => {};
+export const deleteDraft = () => {
+  localStorage.removeItem(STORAGE_KEY)
+};

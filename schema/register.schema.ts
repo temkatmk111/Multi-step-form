@@ -34,3 +34,12 @@ export const registrationSchema = fieldValues.refine(
     when: () => true,
   },
 );
+
+export type RegistrationPayload = {
+  email:string
+  lastname:string
+  firsetname:string
+  phoneNumber:string
+  dateOfBirth:string
+  profileImage:string
+}

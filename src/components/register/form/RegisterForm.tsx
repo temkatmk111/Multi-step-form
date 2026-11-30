@@ -4,14 +4,14 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Stepper } from "@/components/stepper /stepper";
 import React, { useState, useEffect } from "react";
 import { RegisterActions } from "./RegisterActions";
-import { Form } from "radix-ui";
 import { useForm } from "react-hook-form";
 import { RegisterInput } from "./RegisterInput";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { registrationSchema } from "../../../../schema/register.schema";
 import { defaults, fields } from "@/components/constant";
-import { saveDraft, loadDraft } from "@/lib/local-storage";
-import { MoveLeft, MoveRight } from "lucide-react";
+import { saveDraft, loadDraft ,deleteDraft} from "@/lib/local-storage";
+import {  MoveRight } from "lucide-react";
+import { upLoudImage } from "../../../../cloud.storage";
 
 
 export const RegisterForm = () => {
@@ -23,11 +23,14 @@ export const RegisterForm = () => {
 
   const [step, setStep] = useState<FormStep | 3>(0);
 
-  const submit = (values: RegistrationValues) => {
-   const uploadedImage = values.profileImage;
-    const imagePathname = await uploadImage(uploadedImage)
-    console.log({imagePathname})
-  
+  const submit = async (values: RegistrationValues) => {
+   const uploadedImage = values.profileImage
+    const imagePathname = await upLoudImage(uploadedImage)
+const {email,firstname,lastname,dateOfBirth} = values
+await saveValues({email,firstname,lastname,dateOfBirth,profileImage:imagePathname})
+deleteDradt();
+from.reset(default);
+
     setStep(3);
   };
 
