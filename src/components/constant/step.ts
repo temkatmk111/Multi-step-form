@@ -1,6 +1,7 @@
 import { User } from "lucide-react";
 import { Lock } from "lucide-react";
 import { Camera } from "lucide-react";
+import { FieldPath } from "react-hook-form";
 
 export const STEPS = [
   { label: "Personal info", Icon: User },
@@ -8,6 +9,11 @@ export const STEPS = [
   { label: "Profile", Icon: Camera },
 ] as const;
 
+export const fields: Record<FormStep, FieldPath<RegistrationFieldProps>[]> = {
+  0: ["firstName", "lastName", "email"],
+  1: ["password", "confirmPassword"],
+  2: ["phoneNumber", "dateOfBirth", "profileImage"],
+};
 export const copy = {
   0: {
     title: "Let's start with you.",

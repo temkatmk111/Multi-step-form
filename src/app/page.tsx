@@ -28,8 +28,8 @@ const Home = () => {
 
       <main className="mx-auto grid min-h-0 w-full max-w-152 flex-1 grid-cols-1 content-center gap-2 py-3 sm:py-5 lg:max-w-304 lg:grid-cols-2 lg:items-center lg:gap-12 lg:py-8 xl:gap-20">
         <section className="relative z-10">
-          {/* <h1 className="h-48 w-full text-[#faf5ff] sm:h-56 md:h-64 lg:h-80 xl:h-96 2xl:h-112">
-            <TechText
+          <h1 className="h-48 w-full text-[#faf5ff] sm:h-56 md:h-64 lg:h-80 xl:h-96 2xl:h-112">
+            {/* <TechText
               align="left"
               intro="type"
               fontSize={88}
@@ -41,8 +41,8 @@ const Home = () => {
               accentColor="#e6baff"
               letterSpacing={-0.045}
               fontFamily="Georgia, serif"
-            />
-          </h1> */}
+            /> */}
+          </h1>
           <p className="mx-[5%] w-136 mt-2 hidden max-w-[31ch] leading-relaxed text-[#cfc2df] lg:block">
             Create your Astra profile in three steps. Your progress is saved
             each time you select Continue.
@@ -60,7 +60,6 @@ const Home = () => {
         </div>
       </main>
 
-      {/* <LaserFooter year={new Date().getFullYear()} /> */}
     </div>
   );
 };

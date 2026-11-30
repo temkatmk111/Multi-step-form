@@ -2,7 +2,7 @@
 
 import { Card, CardContent } from "@/components/ui/card";
 import { Stepper } from "@/components/stepper /stepper";
-import React, { useState ,useEffect} from "react";
+import React, { useState, useEffect } from "react";
 import { RegisterActions } from "./RegisterActions";
 import { Form } from "radix-ui";
 import { useForm } from "react-hook-form";
@@ -10,8 +10,9 @@ import { RegisterInput } from "./RegisterInput";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { registrationSchema } from "../../../../schema/register.schema";
 import { defaults } from "@/components/constant";
-import { Field } from "../../ui/field";
-import { saveDraft,loadDraft } from "@/lib/local-storage";
+import { saveDraft, loadDraft } from "@/lib/local-storage";
+import { MoveLeft, MoveRight } from "lucide-react";
+
 
 export const RegisterForm = () => {
   const form = useForm<RegistrationValues>({
@@ -32,15 +33,13 @@ export const RegisterForm = () => {
     setStep(0);
   };
 
- useEffect(()=>{
-  const savedValues = loadDraft()
-  console.log(savedValues);
-  
- },[])
-
-
-
-
+  useEffect(() => {
+    const savedValues = loadDraft();
+    if (savedValues) {
+      setStep(savedValues.step);
+      form.reset({ ...defaults, ...savedValues.values });
+    }
+  }, []);
 
   const handleback = () => {
     const previousStep = step === 2 ? 1 : 0;
@@ -49,13 +48,16 @@ export const RegisterForm = () => {
 
   const handleSubmit = async (event: React.SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
-  if(step ===3)return
+    if (step === 3) return;
     if (step === 2) return form.handleSubmit(submit)(event);
-    // const valid = await form.trigger(fields[step],{shouldFocus :true})
-    // if(!valid) return;
-   
+    const valid = await form.trigger(fields[step], { shouldFocus: true });
+    if (!valid) return;
+
     const nextStep = step === 0 ? 1 : 2;
-    saveDraft(nextStep, form.getValues() as unknown as Parameters<typeof saveDraft>[1])
+    saveDraft(
+      nextStep,
+      form.getValues() as unknown as Parameters<typeof saveDraft>[1],
+    );
     setStep(nextStep);
   };
 
@@ -69,9 +71,10 @@ export const RegisterForm = () => {
           <button
             type="button"
             onClick={startOver}
-            className="h-11 w-full bg-red"
+            className="m-auto flex bg-[#BE94FD] w-124 h-11 justify-center items-center rounded-lg  text-[14px] text-[#261432] gap-3 mt-6.5"
           >
             Start over
+            <MoveRight className="w-5" />
           </button>
         ) : (
           <RegisterActions step={step} onBack={handleback} />

@@ -1,13 +1,11 @@
-import {z} from "zod"
+import { z } from "zod";
 
-export const draft =z.object({
+export const draft = z.object({
   step: z.literal([1, 2, 3]),
   values: z.object({
-    firstName: z.string(),
-    lastName: z.string(),
+    firstname: z.string(),
+    lastname: z.string(),
     email: z.string(),
-    phoneNumber: z.string(),
-    dateOfBirth: z.string(),
+   
   }),
-})
-  
+});

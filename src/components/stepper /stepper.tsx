@@ -35,7 +35,7 @@ export const Stepper = ({ step }: StepperType) => {
         ))}
       </div>
       <div className="flex absolute  inset-x-0 top-17  text-[12px] text-[#FAF5FF] font-bold ">
-        STEP {step} OF 3
+       {step >3?"": `STEP ${step} OF 3` }
       </div>
       <div className="flex absolute  inset-x-0 top-20 text-[30px] text-[#F4EDFF] font-bold ">
         {words[step - 1]}

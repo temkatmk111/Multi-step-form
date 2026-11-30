@@ -14,7 +14,7 @@ const stepCompoents = [FirstForm, SecondForm, LastForm, Success] as const;
 export const RegisterInput = ({ step, form }: RegisterInputType) => {
   if (step === 3) {
     const Success = stepCompoents[step];
-    return <Success />;
+    return <Success  />;
   }
   const ActiveStep = stepCompoents[step];
 
