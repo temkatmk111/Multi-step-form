@@ -10,6 +10,7 @@ export const Image = ({ control, name }: RegistrationFieldProps) => {
   const { field, fieldState } = useController({ control, name });
   const inputRef = useRef<HTMLInputElement>(null);
   const { onChange, value } = field;
+
   const handlechange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
     if (!File) return;
@@ -17,20 +18,28 @@ export const Image = ({ control, name }: RegistrationFieldProps) => {
     event.target.value = "";
   };
 
-  
-  const hanldettrigger = () => {  
-    inputRef.current?.click()
+  const hanldettrigger = () => {
+    inputRef.current?.click();
   };
 
-  const removeFile = () =>{
-    onChange(undefined  )
-  }
-  return ( 
+  const removeFile = () => {
+    onChange(undefined);
+  };
+  return (
     <Field className={fieldState.invalid ? "text-red-500 gap-2 " : "gap-2 "}>
-      <FieldLabel className='text-[13px] text-[#FAF5FF] font-bold' htmlFor={field.name}>Profile photo</FieldLabel>
+      <FieldLabel
+        className="text-[13px] text-[#FAF5FF] font-bold"
+        htmlFor={field.name}
+      >
+        Profile photo
+      </FieldLabel>
       <Input type="file" ref={inputRef} onChange={handlechange} hidden />
       {value ? (
-        <ImageUploadPreview  file={value} triggerFile={hanldettrigger} removeFile={removeFile}/>
+        <ImageUploadPreview
+          file={value}
+          triggerFile={hanldettrigger}
+          removeFile={removeFile}
+        />
       ) : (
         <ImageUpload triggerFile={hanldettrigger} />
       )}

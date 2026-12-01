@@ -22,7 +22,7 @@ const fieldValues = z.object({
     .regex(/[^A-Za-z0-9\s]/, "Add a special character."),
   confirmPassword: z.string().min(2, "Enter your password"),
   phoneNumber: z.string().regex(/^\d{8}$/, "Enter exactly 8 digits."),
-  profileImage: z.file().max(1024 * 1024 , "file must be under 5MB"),
+  profileImage: z.file().max(1024 * 1024, "file must be under 5MB"),
   dateOfBirth: z.iso.date("Choose valid date"),
 });
 
@@ -36,10 +36,10 @@ export const registrationSchema = fieldValues.refine(
 );
 
 export type RegistrationPayload = {
-  email:string
-  lastname:string
-  firstname:string
-  phoneNumber:string
-  dateOfBirth:string
-  profileImage:string
-}
+  email: string;
+  lastname: string;
+  firstname: string;
+  phoneNumber: string;
+  dateOfBirth: string;
+  profileImage: string;
+};
