@@ -26,21 +26,22 @@ export const RegisterForm = () => {
     const uploadedImage = values.profileImage;
 
     const imagePathname = await upLoudImage(uploadedImage);
-    console.log(imagePathname);
-    // const { email, firstname, phoneNumber, lastname, dateOfBirth } = values;
-    // await saveValues({
-    //   email,
-    //   firstname,
-    //   phoneNumber,
-    //   lastname,
-    //   dateOfBirth,
-    //   profileImage: imagePathname,
-    // });
+ 
+    
+    const { email, firstname, phoneNumber, lastname, dateOfBirth } = values;
+    await saveValues({
+      email,
+      firstname,
+      phoneNumber,
+      lastname,
+      dateOfBirth,
+      profileImage: imagePathname,
+    });
 
-    // deleteDraft();
-    // form.reset(defaults);
+    deleteDraft();
+    form.reset(defaults);
 
-    // setStep(3);
+    setStep(3);
   };
 
   const startOver = () => {
@@ -91,7 +92,7 @@ export const RegisterForm = () => {
             <MoveRight className="w-5" />
           </button>
         ) : (
-          <RegisterActions step={step} onBack={handleback} />
+          <RegisterActions step={step} onBack={handleback}  loading={form.formState.isSubmitting}/>
         )}
       </form>
     </Card>
