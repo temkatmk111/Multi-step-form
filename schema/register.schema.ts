@@ -38,7 +38,7 @@ export const registrationSchema = fieldValues.refine(
 export type RegistrationPayload = {
   email:string
   lastname:string
-  firsetname:string
+  firstname:string
   phoneNumber:string
   dateOfBirth:string
   profileImage:string

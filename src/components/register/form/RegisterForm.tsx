@@ -9,10 +9,9 @@ import { RegisterInput } from "./RegisterInput";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { registrationSchema } from "../../../../schema/register.schema";
 import { defaults, fields } from "@/components/constant";
-import { saveDraft, loadDraft ,deleteDraft} from "@/lib/local-storage";
-import {  MoveRight } from "lucide-react";
-import { upLoudImage } from "../../../../cloud.storage";
-
+import { saveDraft, loadDraft, deleteDraft } from "@/lib/local-storage";
+import { MoveRight } from "lucide-react";
+import { saveValues, upLoudImage } from "../../../../cloud.storage";
 
 export const RegisterForm = () => {
   const form = useForm<RegistrationValues>({
@@ -24,12 +23,19 @@ export const RegisterForm = () => {
   const [step, setStep] = useState<FormStep | 3>(0);
 
   const submit = async (values: RegistrationValues) => {
-   const uploadedImage = values.profileImage
-    const imagePathname = await upLoudImage(uploadedImage)
-const {email,firstname,lastname,dateOfBirth} = values
-await saveValues({email,firstname,lastname,dateOfBirth,profileImage:imagePathname})
-deleteDradt();
-from.reset(default);
+    const uploadedImage = values.profileImage;
+    const imagePathname = await upLoudImage(uploadedImage);
+    const { email, firstname, phoneNumber, lastname, dateOfBirth } = values;
+    await saveValues({
+      email,
+      firstname,
+      phoneNumber,
+      lastname,
+      dateOfBirth,
+      profileImage: imagePathname,
+    });
+    deleteDraft();
+    form.reset(defaults);
 
     setStep(3);
   };
