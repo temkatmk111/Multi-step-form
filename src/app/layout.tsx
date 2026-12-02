@@ -1,7 +1,6 @@
 import "./globals.css";
 import type { Metadata } from "next";
 import { Toaster } from "@/components/ui/sonner";
-import Galaxy from "@/components/animated/Galaxy";
 
 export const metadata: Metadata = {
   title: "Astra",

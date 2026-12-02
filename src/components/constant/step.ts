@@ -9,8 +9,8 @@ export const STEPS = [
   { label: "Profile", Icon: Camera },
 ] as const;
 
-export const fields: Record<FormStep, FieldPath<RegistrationFieldProps>[]> = {
-  0: ["firstName", "lastName", "email"],
+export const fields: Record<FormStep, FieldPath<RegistrationValues>[]> = {
+  0: ["firstname", "lastname", "email"],
   1: ["password", "confirmPassword"],
   2: ["phoneNumber", "dateOfBirth", "profileImage"],
 };

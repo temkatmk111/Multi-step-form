@@ -3,9 +3,8 @@ import Image from "next/image";
 import TechText from "@/components/animated/TechText";
 import SplashCursor from "@/components/animated/SplashCursor";
 import GlassSurface from "@/components/animated/GlassSurface";
-import Galaxy from "@/components/animated/Galaxy";
 import { RegisterForm } from "@/components/register/form/RegisterForm";
-import { relative } from "path";
+   import Antigravity from "@/components/animated/Antigravity";
 
 
 const headline =
@@ -15,29 +14,8 @@ const Home = () => {
   return (
     <div className=" isolate mx-auto flex min-h-screen w-full max-w-344 flex-col px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16">
       <SplashCursor colors={["#9955ff", "#ce96ff", "#7b72ff"]} rainbow={false} quality="low" glow={0.35} intro={false} zIndex={-1} style={{ opacity: 0.8 }} />
- {/* <Galaxy
-        density={1}
-        glowIntensity={0.3}
-        flareIntensity={1}
-        starSpeed={0.5}
-        mouseRepulsion
-        clickWarp
-        starColors={["#ffffff", "#ffd9a3", "#a8c8ff"]}
-        hueShift={140}
-        saturation={0}
-        starSize={1}
-        twinkleIntensity={0.3}
-        speed={1}
-        rotationSpeed={0.1}
-        layers={4}
-        direction="forward"
-        repulsionStrength={2}
-        mouseInteraction
-        intro
-        lightMode={false}
-
-        dpr={1}
-        style={{ position: "fixed", inset: 0, zIndex: -1 }} backgroundColor={undefined}/> */}
+ 
+       
       <header className="relative z-1 flex items-center border-b border-[#cab0ef24] py-2 lg:py-4">
         <Link
           href="/"
@@ -47,10 +25,50 @@ const Home = () => {
             <Image src="/icon.svg" alt="" width={32} height={32} />
           </span>
           Astra
+       
+       
+       
         </Link>
+
+
+
+     
+
+
       </header>
 
-      <main className="mx-auto grid min-h-0 w-full max-w-152 flex-1 grid-cols-1 content-center gap-2 py-3 sm:py-5 lg:max-w-304 lg:grid-cols-2 lg:items-center lg:gap-12 lg:py-8 xl:gap-20">
+<div className="absolute w-full  m-auto inset-0 z-0 lg:max-w-304  flex items-center justify-center">
+  <Antigravity
+            colors={["#5227FF"]}
+            count={1500}
+            magnetRadius={9}
+            ringRadius={7}
+            particleSize={0.9}
+            autoAnimate
+            colorMode="conic"
+            colorSpeed={0.05}
+            particleShape="capsule"
+            particleVariance={1}
+            fieldStrength={10}
+            waveAmplitude={1}
+            waveCount={3}
+            waveSpeed={0.4}
+            rotationSpeed={0}
+            pulseSpeed={3}
+            depthFactor={1}
+            ambient={0.25}
+            lerpSpeed={0.05}
+            interactive
+            clickBurst
+            intro
+            lightMode={false} color={undefined} style={undefined}/>
+</div>
+
+
+
+
+
+      <main className="absolute mt-16 mx-auto grid min-h-0 w-full max-w-152 flex-1 grid-cols-1 content-center gap-2 py-3 sm:py-5 lg:max-w-304 lg:grid-cols-2 lg:items-center lg:gap-12 lg:py-8 xl:gap-20">
         <section className="relative z-10">
           <h1 className="h-48 w-full text-[#faf5ff] md:h-64 lg:h-80 xl:h-96 2xl:h-112">
             <TechText
